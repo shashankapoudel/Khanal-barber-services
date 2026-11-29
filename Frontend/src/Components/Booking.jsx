@@ -148,9 +148,10 @@ Time: ${time}
     <>
       <button
         onClick={() => setShowModal(true)}
-        className="w-full bg-[#C6A45C] hover:bg-[#d4b26b] text-black font-bold py-3 rounded-xl"
+        className="group relative hidden overflow-hidden rounded-full bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#8A6D2F] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#0A0A0B] transition-all duration-500 hover:shadow-[0_0_28px_rgba(198,164,92,0.55)] sm:block"
       >
-        BOOK NOW
+        <span className="relative z-10">Book Now</span>
+        <span className="absolute inset-0 -translate-x-full bg-[#F3E3B5] transition-transform duration-500 group-hover:translate-x-0" />
       </button>
 
       {showModal && createPortal(modal, document.body)}

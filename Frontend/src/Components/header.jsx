@@ -1,60 +1,9 @@
-// import React from "react";
-// import { BsTelephoneOutbound } from "react-icons/bs";
-// import { Link, useLocation, useNavigate } from "react-router-dom";
-
-// const Header = () => {
-//   const location = useLocation();
-//   const isHome = location.pathname === "/";
-
-//   const navigate = useNavigate();
-
-//   const navItems = [
-//     { name: "Home", path: "/" },
-//     { name: "About Us", path: "/about" },
-//     { name: "Services & Pricing", path: "/service-and-pricing" },
-//     { name: "Contact Us", path: "/contact" },
-//   ];
-
-//   return (
-//     <header className="w-full fixed top-0 left-0 z-50 p-1">
-//       <div className="w-2/3 mx-auto bg-black/50 backdrop-blur-sm p-3 flex items-center justify-around rounded-full">
-//         <ul className="flex gap-8 text-[#F5F5F5] font-medium text-lg font-rajdhani">
-//           {navItems.map((item) => (
-//             <li key={item.name}>
-//               <Link className="hover:text-[#C6A45C]" to={item.path}>
-//                 {item.name}
-//               </Link>
-//             </li>
-//           ))}
-//         </ul>
-
-//         <div className="flex text-[#F5F5F5] font-medium text-sm font-orbitron items-center justify-center gap-4">
-//           <div>
-//             <p>Need a Barber? Call Us</p>
-//             <p>0400811122</p>
-//           </div>
-//         </div>
-
-//         <div className="relative hover:border-none rounded-md  hover:bg-[#C6A45C] px-3 py-2 clip-diagonal hover:scale-105 ">
-//           <button
-//             onClick={() => navigate("/service-and-pricing")}
-//             className="cursor-pointer text-[#F5F5F5] hover:text-black font-orbitron text-sm font-bold "
-//           >
-//             Book Now
-//           </button>
-//         </div>
-//       </div>
-//     </header>
-//   );
-// };
-
-// export default Header;
-
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BsTelephoneOutbound } from "react-icons/bs";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
+import Booking from "./Booking";
 
 /* ------------------------------------------------------------------
    THEME: "Obsidian & Champagne"
@@ -196,13 +145,15 @@ const Header = () => {
             </span>
           </a>
 
-          <button
+          <Booking />
+
+          {/* <button
             onClick={() => navigate("/service-and-pricing")}
             className="group relative hidden overflow-hidden rounded-full bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#8A6D2F] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#0A0A0B] transition-all duration-500 hover:shadow-[0_0_28px_rgba(198,164,92,0.55)] sm:block"
           >
             <span className="relative z-10">Book Now</span>
             <span className="absolute inset-0 -translate-x-full bg-[#F3E3B5] transition-transform duration-500 group-hover:translate-x-0" />
-          </button>
+          </button> */}
 
           {/* Hamburger */}
           <button
@@ -265,12 +216,13 @@ const Header = () => {
                 <BsTelephoneOutbound size={14} />
                 {PHONE_DISPLAY}
               </a>
-              <button
+              {/* <button
                 onClick={() => navigate("/service-and-pricing")}
                 className="rounded-full bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#8A6D2F] py-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#0A0A0B]"
               >
                 Book Now
-              </button>
+              </button> */}
+              <Booking />
             </div>
           </motion.div>
         )}
