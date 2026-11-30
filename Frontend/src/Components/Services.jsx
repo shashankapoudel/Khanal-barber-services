@@ -10,18 +10,18 @@ import Booking from "./Booking";
 
 const services = [
   {
-    image: "/Images/prasanna1.jpeg",
+    image: "/Images/image3.png",
     name: "Haircut",
     price: 25,
     note: "Skin fade with foil used: +$5",
   },
   {
-    image: "/Images/barber.jpg",
+    image: "/Images/image6.png",
     name: "Beard",
     price: 15,
   },
   {
-    image: "/Images/barber.jpg",
+    image: "/Images/image6.png",
     name: "Haircut & Beard",
     price: 35,
     featured: true,

@@ -13,77 +13,68 @@ import { BsTelephoneOutbound } from "react-icons/bs";
 const PHONE_DISPLAY = "0400 811 122";
 const PHONE_LINK = "0400811122";
 
-// TODO: ALL services, descriptions, durations and prices below are
-// placeholders. Replace them with the shop's real menu.
+// Price list (AUD). For combos, `separate` is the price if booked
+// individually, and the saving is worked out from it.
 const SERVICES = [
+  // ------------------------------ Haircuts ------------------------------
   {
     category: "Haircuts",
-    name: "Classic Haircut",
-    desc: "Scissor or clipper cut, finished with a neat neckline and style.",
-    time: "30 min",
-    price: 40,
+    name: "Skin Fade / Zero / Taper / Burst Fade",
+    price: 50,
+  },
+  { category: "Haircuts", name: "Scissor Cut / Long Hair", price: 50 },
+  { category: "Haircuts", name: "Buzz Cut", price: 30 },
+  { category: "Haircuts", name: "Pensioner Cut", price: 40 },
+  { category: "Haircuts", name: "Kids Cut, Under 5", price: 40 },
+
+  // -------------------------- Haircut & Beard Trim --------------------------
+  {
+    category: "Haircut & Beard Trim",
+    name: "Skin Fade + Beard Trim & Line Up",
+    price: 70,
+    separate: 85,
+    featured: true,
   },
   {
-    category: "Haircuts",
-    name: "Skin Fade",
-    desc: "A sharp, seamless fade blended to your preferred length on top.",
-    time: "40 min",
-    price: 45,
+    category: "Haircut & Beard Trim",
+    name: "Haircut + Beard Trim & Line Up",
+    price: 65,
+    separate: 80,
+    featured: true,
   },
   {
-    category: "Haircuts",
-    name: "Kids Cut",
-    desc: "A tidy, comfortable cut for young gentlemen (under 12).",
-    time: "25 min",
-    price: 30,
-  },
-  {
-    category: "Haircuts",
-    name: "Senior Cut",
-    desc: "A classic cut with the same care and attention to detail.",
-    time: "30 min",
-    price: 32,
-  },
-  {
-    category: "Beard & Shave",
-    name: "Beard Trim & Shape",
-    desc: "Sculpted and lined up to suit your face shape.",
-    time: "20 min",
-    price: 25,
-  },
-  {
-    category: "Beard & Shave",
-    name: "Hot Towel Shave",
-    desc: "A traditional straight-razor shave with hot towels and aftershave.",
-    time: "30 min",
-    price: 45,
-  },
-  {
-    category: "Beard & Shave",
-    name: "Head Shave",
-    desc: "A smooth razor finish with a soothing hot towel.",
-    time: "30 min",
-    price: 40,
-  },
-  {
-    category: "Packages",
-    name: "The Gentleman",
-    desc: "Classic haircut and beard trim with a hot towel finish.",
-    time: "50 min",
+    category: "Haircut & Beard Trim",
+    name: "Buzz Cut + Beard Trim & Line Up",
     price: 60,
-    featured: true,
+    separate: 65,
+  },
+
+  // --------------------------- Beard Trim & Shave ---------------------------
+  {
+    category: "Beard Trim & Shave",
+    name: "Beard Trim & Line Up, by Razor",
+    price: 35,
+  },
+  { category: "Beard Trim & Shave", name: "Head Shave, by Razor", price: 45 },
+  { category: "Beard Trim & Shave", name: "Face Shave, by Razor", price: 45 },
+  {
+    category: "Beard Trim & Shave",
+    name: "Head Shave, by Foil Shaver",
+    price: 35,
   },
   {
-    category: "Packages",
-    name: "The Full Works",
-    desc: "Skin fade, hot towel shave and styling. Our complete experience.",
-    time: "75 min",
-    price: 85,
-    featured: true,
+    category: "Beard Trim & Shave",
+    name: "Face Shave, by Foil Shaver",
+    price: 25,
   },
 ];
 
-const CATEGORIES = ["All", "Haircuts", "Beard & Shave", "Packages"];
+const CATEGORIES = [
+  "All",
+  "Haircuts",
+  "Haircut & Beard Trim",
+  "Beard Trim & Shave",
+];
 
 const fontStyles = `
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
@@ -110,6 +101,12 @@ const GoldDivider = () => (
     <span className="h-1.5 w-1.5 rotate-45 bg-[#C6A45C]" />
     <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#C6A45C]" />
   </div>
+);
+
+const SaveBadge = ({ amount }) => (
+  <span className="inline-block border border-[#C6A45C]/60 bg-[#C6A45C]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E8D5A3]">
+    You save ${amount}
+  </span>
 );
 
 const ServicePage = () => {
@@ -150,8 +147,7 @@ const ServicePage = () => {
             <GoldDivider />
           </div>
           <p className="sv-display mx-auto mt-6 max-w-xl text-xl italic text-[#E8D5A3]/80">
-            Traditional craft, modern precision. Every service begins with a
-            consultation so you leave exactly as you imagined.
+            Every service finished with a hot towel · Walk-ins welcome
           </p>
         </motion.div>
 
@@ -172,22 +168,23 @@ const ServicePage = () => {
               <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b-2 border-r-2 border-[#C6A45C]" />
 
               <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.4em] text-[#C6A45C]">
-                Signature Package
+                Combo Deal
               </p>
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="sv-display text-3xl font-semibold tracking-wide md:text-4xl">
-                  {s.name}
-                </h3>
-                <span className="sv-display text-4xl font-semibold text-[#E8D5A3]">
-                  ${s.price}
-                </span>
+              <h3 className="sv-display text-3xl font-semibold leading-tight tracking-wide md:text-4xl">
+                {s.name}
+              </h3>
+
+              <div className="mt-6 flex items-end justify-between gap-4">
+                <div className="flex items-baseline gap-3">
+                  <span className="sv-display text-5xl font-semibold leading-none text-[#E8D5A3]">
+                    ${s.price}
+                  </span>
+                  <span className="sv-display text-xl text-[#F5F0E6]/40 line-through">
+                    ${s.separate}
+                  </span>
+                </div>
+                <SaveBadge amount={s.separate - s.price} />
               </div>
-              <p className="mt-4 text-sm font-light leading-relaxed text-[#F5F0E6]/70">
-                {s.desc}
-              </p>
-              <p className="mt-6 text-[11px] uppercase tracking-[0.3em] text-[#F5F0E6]/45">
-                {s.time}
-              </p>
             </div>
           ))}
         </motion.div>
@@ -233,25 +230,29 @@ const ServicePage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.45, delay: i * 0.04 }}
-                className="group border-b border-[#C6A45C]/10 py-7 last:border-none"
+                className="group border-b border-[#C6A45C]/10 py-6 last:border-none"
               >
                 <div className="flex items-baseline gap-3">
-                  <h3 className="sv-display text-2xl font-semibold tracking-wide transition-colors duration-300 group-hover:text-[#E8D5A3] md:text-3xl">
+                  <h3 className="sv-display text-xl font-semibold tracking-wide transition-colors duration-300 group-hover:text-[#E8D5A3] md:text-3xl">
                     {s.name}
                   </h3>
                   {/* dotted leader */}
-                  <span className="mb-1.5 flex-1 border-b border-dotted border-[#C6A45C]/40" />
+                  <span className="mb-1.5 min-w-[20px] flex-1 border-b border-dotted border-[#C6A45C]/40" />
+                  {s.separate && (
+                    <span className="sv-display text-lg text-[#F5F0E6]/35 line-through md:text-xl">
+                      ${s.separate}
+                    </span>
+                  )}
                   <span className="sv-display text-2xl font-semibold text-[#C6A45C] md:text-3xl">
                     ${s.price}
                   </span>
                 </div>
-                <div className="mt-2 flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
-                  <p className="max-w-lg text-sm font-light text-[#F5F0E6]/65">
-                    {s.desc}
+
+                <div className="mt-2 flex items-center justify-between gap-3">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#F5F0E6]/40">
+                    {s.category}
                   </p>
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-[#F5F0E6]/40">
-                    {s.time}
-                  </p>
+                  {s.separate && <SaveBadge amount={s.separate - s.price} />}
                 </div>
               </motion.div>
             ))}
@@ -259,7 +260,7 @@ const ServicePage = () => {
         </div>
 
         <p className="mt-6 text-center text-[11px] font-light uppercase tracking-[0.2em] text-[#F5F0E6]/40">
-          Prices in AUD and subject to change
+          All prices in AUD
         </p>
 
         {/* ------------------------------- CTA ------------------------------- */}
@@ -284,7 +285,7 @@ const ServicePage = () => {
               Ready for a sharper you?
             </h2>
             <p className="sv-display mx-auto mt-4 max-w-md text-lg italic text-[#E8D5A3]/80">
-              Call the shop or send us a message to book your appointment.
+              Walk-ins welcome, or call the shop to book your appointment.
             </p>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

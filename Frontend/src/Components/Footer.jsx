@@ -13,14 +13,14 @@ const Footer = () => {
   const navigate = useNavigate();
   return (
     <footer className="bg-[#121212] text-[#F5F5F5] py-10 px-6 ">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start justify-between gap-8 font-rajdhani text-lg">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center lg:items-start justify-between gap-8 font-rajdhani text-lg">
         <div>
           <h2 className="text-xl font-semibold mb-3 text-[#C6A75E]">
             Contact Us
           </h2>
-          <p>Hobart, Tasmania</p>
-          <p>Phone: 0400811122</p>
-          <p>Email: sharpandmobile@gmail.com</p>
+          <p>53 Liverpool Street, 7000 Hobart Tas</p>
+          <p>Phone: +0423678990</p>
+          <p>Email: admin@theanalog26.com</p>
 
           <button
             onClick={() => navigate("/service-and-pricing")}

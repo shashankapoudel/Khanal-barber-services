@@ -15,7 +15,7 @@ const POINTS = [
   "Top-tier service",
 ];
 
-const IMAGE_MAIN = "/Images/feature2.jpg";
+const IMAGE_MAIN = "/Images/image6.png";
 const IMAGE_SMALL = "/Images/feature1.jpg";
 
 const fontStyles = `

@@ -9,18 +9,12 @@ import {
   HiOutlineClock,
 } from "react-icons/hi";
 
-/* ------------------------------------------------------------------
-   THEME: "Obsidian & Champagne"
-   Obsidian #0A0A0B | Graphite #141416 | Champagne #C6A45C
-   Pale Gold #E8D5A3 | Bronze #8A6D2F | Ivory #F5F0E6
-------------------------------------------------------------------- */
-
 // TODO: replace all of these with The Liverpool Street Barber Shop's real details
 const CONTACT = {
-  location: "Hobart, Tasmania",
+  location: "53 Liverpool Street, 7000 Hobart Tas",
   phoneDisplay: "0400 811 122",
-  phoneLink: "0400811122",
-  email: "sharpandmobile@gmail.com",
+  phoneLink: "0423678990",
+  email: "admin@theanalog26.com",
 };
 
 // TODO: placeholder hours, replace with the real opening hours
@@ -34,17 +28,17 @@ const HOURS = [
 const SOCIALS = [
   {
     name: "Facebook",
-    href: "https://www.facebook.com/himalayascraftnepal/",
+    href: "",
     icon: <SlSocialFacebook />,
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/himalayascraftnepal/",
+    href: "",
     icon: <SlSocialInstagram />,
   },
   {
     name: "TikTok",
-    href: "https://www.tiktok.com/@himalayascraftnepal/",
+    href: "",
     icon: <PiTiktokLogoLight />,
   },
 ];

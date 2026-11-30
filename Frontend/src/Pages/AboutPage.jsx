@@ -1,14 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-/* ------------------------------------------------------------------
-   THEME: "Obsidian & Champagne"
-   Obsidian #0A0A0B | Graphite #141416 | Champagne #C6A45C
-   Pale Gold #E8D5A3 | Bronze #8A6D2F | Ivory #F5F0E6
-------------------------------------------------------------------- */
-
-// TODO: the copy below is placeholder text written from the shop's photos.
-// Replace it with the shop's real story (history, owner, years open, etc.).
 const STORY = [
   "Step through our doors and into a traditional barbershop, with warm timber, polished chrome chairs and the unhurried atmosphere that barbering is known for.",
   "We specialise in modern fades, classic cuts and precise beard work for men and kids, finished with the attention to detail that only comes from real craft. Every visit starts with a conversation, so you leave looking exactly the way you imagined.",
@@ -18,17 +10,17 @@ const STORY = [
 // TODO: swap the images for real photos of the shop
 const FEATURES = [
   {
-    image: "/Images/feature2.jpg",
+    image: "/Images/image3.png",
     title: "Classic Craft",
     text: "Traditional technique, refined for modern style.",
   },
   {
-    image: "/Images/feature1.jpg",
+    image: "/Images/image4.png",
     title: "Guaranteed Satisfaction",
     text: "We are not done until you love the result.",
   },
   {
-    image: "/Images/feature2.jpg",
+    image: "/Images/image5.png",
     title: "Top-Tier Service",
     text: "A warm welcome and a proper barbershop experience.",
   },

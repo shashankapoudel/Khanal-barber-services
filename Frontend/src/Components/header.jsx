@@ -127,7 +127,7 @@ const Header = () => {
 
         {/* ------------------------- Phone + Book Now ------------------------ */}
         <div className="flex items-center gap-3 md:gap-5">
-          <a
+          {/* <a
             href={`tel:${PHONE_LINK}`}
             className="group hidden items-center gap-3 xl:flex"
             aria-label={`Call ${PHONE_DISPLAY}`}
@@ -143,19 +143,10 @@ const Header = () => {
                 {PHONE_DISPLAY}
               </span>
             </span>
-          </a>
+          </a> */}
 
           <Booking />
 
-          {/* <button
-            onClick={() => navigate("/service-and-pricing")}
-            className="group relative hidden overflow-hidden rounded-full bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#8A6D2F] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#0A0A0B] transition-all duration-500 hover:shadow-[0_0_28px_rgba(198,164,92,0.55)] sm:block"
-          >
-            <span className="relative z-10">Book Now</span>
-            <span className="absolute inset-0 -translate-x-full bg-[#F3E3B5] transition-transform duration-500 group-hover:translate-x-0" />
-          </button> */}
-
-          {/* Hamburger */}
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
