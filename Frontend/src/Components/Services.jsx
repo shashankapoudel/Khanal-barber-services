@@ -97,6 +97,7 @@ const Services = () => {
               <div className="relative overflow-hidden">
                 <img
                   src={service.image}
+                  loading="lazy"
                   alt={service.name}
                   className="h-72 w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
                 />

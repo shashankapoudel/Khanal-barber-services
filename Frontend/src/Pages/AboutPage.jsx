@@ -100,6 +100,7 @@ const About = () => {
               <div className="relative overflow-hidden border border-[#C6A45C]/30 transition-colors duration-500 group-hover:border-[#C6A45C]">
                 <img
                   src={f.image}
+                  loading="lazy"
                   alt={f.title}
                   className="h-72 w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
                 />

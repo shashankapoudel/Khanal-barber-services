@@ -100,6 +100,7 @@ const About = () => {
           <div className="absolute -bottom-0 -right-0 h-36 w-36 overflow-hidden border-4 border-[#0A0A0B] shadow-[0_10px_40px_rgba(0,0,0,0.6)] md:h-44 md:w-44">
             <img
               src={IMAGE_SMALL}
+              loading="lazy"
               alt="Barber shop detail"
               className="h-full w-full object-cover"
             />
