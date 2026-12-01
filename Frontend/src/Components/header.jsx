@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BsTelephoneOutbound } from "react-icons/bs";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
-import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import Booking from "./Booking";
 
 /* ------------------------------------------------------------------
@@ -23,14 +23,20 @@ const navItems = [
 ];
 
 const fontStyles = `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap');
 .hdr-display { font-family: 'Cormorant Garamond', serif; }
 .hdr-body { font-family: 'Montserrat', sans-serif; }
 `;
 
+// Styling for the Booking trigger button in each spot
+const BOOK_BTN_DESKTOP =
+  "group relative hidden overflow-hidden rounded-full bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#8A6D2F] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#0A0A0B] transition-all duration-500 hover:shadow-[0_0_28px_rgba(198,164,92,0.55)] sm:block";
+
+const BOOK_BTN_MOBILE =
+  "group relative w-full overflow-hidden rounded-full bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#8A6D2F] py-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#0A0A0B]";
+
 const Header = () => {
   const location = useLocation();
-  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -63,11 +69,14 @@ const Header = () => {
       >
         {/* ----------------------------- Brand ----------------------------- */}
         <Link to="/" className="group flex items-center gap-3">
-          <span className="relative flex h-9 w-9 items-center justify-center rotate-45 border border-[#C6A45C] transition-all duration-500 group-hover:bg-[#C6A45C]/15">
-            <span className="-rotate-45 hdr-display text-lg font-bold text-[#C6A45C]">
+          {/* Monogram */}
+          <span className="relative flex h-9 w-9 shrink-0 rotate-45 items-center justify-center border border-[#C6A45C] transition-all duration-500 group-hover:bg-[#C6A45C]/15">
+            <span className="hdr-display -rotate-45 text-lg font-bold text-[#C6A45C]">
               L
             </span>
           </span>
+
+          {/* Shop name */}
           <span className="hidden flex-col sm:flex">
             <span className="hdr-body text-[9px] font-medium uppercase leading-none tracking-[0.4em] text-[#C6A45C]">
               The Liverpool Street
@@ -84,6 +93,19 @@ const Header = () => {
               <span className="flex-1 bg-[#F5F0E6]" />
               <span className="flex-1 bg-[#1F4E9C]" />
             </span> */}
+          </span>
+
+          {/* Divider + "By Analog" (wide screens only, so the nav never feels crowded) */}
+          <span className="hidden items-center gap-4 xl:flex">
+            <span className="h-9 w-px bg-gradient-to-b from-transparent via-[#C6A45C]/70 to-transparent" />
+            <span className="flex flex-col leading-none">
+              <span className="hdr-body text-[8px] font-medium uppercase tracking-[0.5em] text-[#F5F0E6]/50">
+                By
+              </span>
+              <span className="hdr-display mt-1 text-xl font-medium italic tracking-wider text-[#E8D5A3] transition-colors duration-300 group-hover:text-[#C6A45C]">
+                Analog
+              </span>
+            </span>
           </span>
         </Link>
 
@@ -125,27 +147,9 @@ const Header = () => {
           </ul>
         </nav>
 
-        {/* ------------------------- Phone + Book Now ------------------------ */}
+        {/* ------------------------------ Book Now ------------------------------ */}
         <div className="flex items-center gap-3 md:gap-5">
-          {/* <a
-            href={`tel:${PHONE_LINK}`}
-            className="group hidden items-center gap-3 xl:flex"
-            aria-label={`Call ${PHONE_DISPLAY}`}
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C6A45C]/50 text-[#C6A45C] transition-all duration-300 group-hover:bg-[#C6A45C] group-hover:text-[#0A0A0B]">
-              <BsTelephoneOutbound size={14} />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-[9px] uppercase tracking-[0.25em] text-[#F5F0E6]/55">
-                Need a barber?
-              </span>
-              <span className="block text-sm font-semibold tracking-wider text-[#F5F0E6] transition-colors group-hover:text-[#E8D5A3]">
-                {PHONE_DISPLAY}
-              </span>
-            </span>
-          </a> */}
-
-          <Booking />
+          <Booking buttonClassName={BOOK_BTN_DESKTOP} />
 
           <button
             onClick={() => setOpen((v) => !v)}
@@ -207,13 +211,8 @@ const Header = () => {
                 <BsTelephoneOutbound size={14} />
                 {PHONE_DISPLAY}
               </a>
-              {/* <button
-                onClick={() => navigate("/service-and-pricing")}
-                className="rounded-full bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#8A6D2F] py-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#0A0A0B]"
-              >
-                Book Now
-              </button> */}
-              <Booking />
+
+              <Booking buttonClassName={BOOK_BTN_MOBILE} />
             </div>
           </motion.div>
         )}
