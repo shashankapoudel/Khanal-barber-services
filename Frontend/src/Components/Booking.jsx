@@ -100,11 +100,19 @@ const CATEGORIES = [...new Set(SERVICES.map((s) => s.category))];
 // TODO: set the shop's real appointment times
 const SLOTS = [
   { label: "10:00 AM", hour: 10 },
+  { label: "10:30 AM", hour: 10 },
   { label: "11:00 AM", hour: 11 },
+  { label: "11:30 AM", hour: 11 },
   { label: "12:00 PM", hour: 12 },
+  { label: "12:30 PM", hour: 12 },
   { label: "1:00 PM", hour: 13 },
+  { label: "1:30 PM", hour: 13 },
   { label: "2:00 PM", hour: 14 },
+  { label: "2:30 PM", hour: 14 },
   { label: "3:00 PM", hour: 15 },
+  { label: "3:30 PM", hour: 15 },
+  { label: "4:00 PM", hour: 16 },
+  { label: "4:30 PM", hour: 16 },
 ];
 
 const fontStyles = `
