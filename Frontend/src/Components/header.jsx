@@ -70,10 +70,8 @@ const Header = () => {
         {/* ----------------------------- Brand ----------------------------- */}
         <Link to="/" className="group flex items-center gap-3">
           {/* Monogram */}
-          <span className="relative flex h-9 w-9 shrink-0 rotate-45 items-center justify-center border border-[#C6A45C] transition-all duration-500 group-hover:bg-[#C6A45C]/15">
-            <span className="hdr-display -rotate-45 text-lg font-bold text-[#C6A45C]">
-              L
-            </span>
+          <span className="relative flex h-9 w-9 shrink-0 rotate-45 items-center justify-center">
+            <img src="/Images/pp.png" />
           </span>
 
           {/* Shop name */}
