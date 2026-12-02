@@ -214,12 +214,12 @@ const HomePage = () => {
               <span className="absolute inset-0 -translate-x-full bg-[#F3E3B5] transition-transform duration-500 group-hover:translate-x-0" />
             </Link>
 
-            <a
-              href="/about"
+            <Link
+              to="/about"
               className="border border-[#C6A45C]/50 px-10 py-4 text-xs font-medium uppercase tracking-[0.3em] text-[#F5F0E6] transition-all duration-500 hover:border-[#C6A45C] hover:bg-[#C6A45C]/10 hover:text-[#E8D5A3]"
             >
               Our Story
-            </a>
+            </Link>
           </motion.div>
         </motion.div>
 
