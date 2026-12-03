@@ -22,6 +22,12 @@ const SERVICES = [
     price: 50,
   },
   {
+    id: "standard-cut",
+    category: "Haircuts",
+    name: "Standard Cut",
+    price: 45,
+  },
+  {
     id: "scissor-cut",
     category: "Haircuts",
     name: "Scissor Cut / Long Hair",
@@ -147,19 +153,33 @@ const toYMD = (d) =>
     d.getDate(),
   ).padStart(2, "0")}`;
 
-// Accepts formats like 0400 811 122, 0400-811-122 or +61 400 811 122
-const isValidPhone = (value) => {
-  const normalized = value.replace(/[\s()-]/g, "");
+// Accept Australian mobile numbers with or without +61
+const normalizeAustralianPhone = (value) => {
+  let phone = value.replace(/[\s()-]/g, "");
 
-  return /^\+[1-9]\d{7,14}$/.test(normalized);
+  // 0412345678 → +61412345678
+  if (/^04\d{8}$/.test(phone)) {
+    phone = "+61" + phone.substring(1);
+  }
+
+  // 412345678 → +61412345678
+  else if (/^4\d{8}$/.test(phone)) {
+    phone = "+61" + phone;
+  }
+
+  // 61412345678 → +61412345678
+  else if (/^614\d{8}$/.test(phone)) {
+    phone = "+" + phone;
+  }
+
+  return phone;
 };
 
-/**
- * Props:
- *  - serviceName (optional): pre-selects the service if the name matches one in the list
- *  - buttonClassName (optional): override the trigger button styling
- *  - buttonLabel (optional): override the trigger button text
- */
+const isValidPhone = (value) => {
+  const normalized = normalizeAustralianPhone(value);
+  return /^\+614\d{8}$/.test(normalized);
+};
+
 const Booking = ({
   serviceName,
   buttonClassName,
@@ -241,7 +261,7 @@ const Booking = ({
         },
         body: JSON.stringify({
           name: name.trim(),
-          phone: phone.trim(),
+          phone: normalizeAustralianPhone(phone),
           serviceId: service.id,
           date: toYMD(date),
           time,

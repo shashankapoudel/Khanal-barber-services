@@ -154,7 +154,7 @@ const ServicePage = () => {
         </motion.div>
 
         {/* ----------------------------- Featured ----------------------------- */}
-        <motion.div
+        {/* <motion.div
           variants={fadeUp}
           initial="hidden"
           animate="show"
@@ -189,7 +189,7 @@ const ServicePage = () => {
               </div>
             </div>
           ))}
-        </motion.div>
+        </motion.div> */}
 
         {/* ------------------------------ Tabs ------------------------------ */}
         <motion.div

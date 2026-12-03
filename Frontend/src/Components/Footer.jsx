@@ -15,14 +15,11 @@ const CONTACT = {
   addressLine2: "Hobart TAS 7000",
   mapsLink:
     "https://www.google.com/maps/search/?api=1&query=53+Liverpool+Street+Hobart+TAS+7000",
-  // TODO: confirm the number. "+0423678990" is not a valid format, so I
-  // assumed an Australian mobile: 0423 678 990 / +61 423 678 990.
   phoneDisplay: "0423 678 990",
   phoneLink: "+61423678990",
   email: "admin@theanalog26.com",
 };
 
-// TODO: replace with the shop's real social pages (these are still the old ones)
 const SOCIALS = [
   {
     name: "Facebook",

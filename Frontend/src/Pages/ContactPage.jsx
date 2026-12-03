@@ -12,8 +12,8 @@ import {
 // TODO: replace all of these with The Liverpool Street Barber Shop's real details
 const CONTACT = {
   location: "53 Liverpool Street, 7000 Hobart Tas",
-  phoneDisplay: "0400 811 122",
-  phoneLink: "0423678990",
+  phoneDisplay: "0423 678 990",
+  phoneLink: "0423 678 990",
   email: "admin@theanalog26.com",
 };
 
@@ -21,7 +21,7 @@ const CONTACT = {
 const HOURS = [
   { day: "Monday – Friday", time: "9:00 am – 5:30 pm" },
   { day: "Saturday", time: "9:00 am – 3:00 pm" },
-  { day: "Sunday", time: "Closed" },
+  { day: "Sunday", time: "9:00 am - 3:00 pm" },
 ];
 
 // TODO: replace with the shop's real social pages
