@@ -23,6 +23,8 @@ const SERVICES = [
     price: 50,
   },
   { category: "Haircuts", name: "Scissor Cut / Long Hair", price: 50 },
+  { category: "Haircuts", name: "Scissor Cut / Long Hair", price: 50 },
+  { category: "Haircuts", name: "Standard Cut", price: 45 },
   { category: "Haircuts", name: "Buzz Cut", price: 30 },
   { category: "Haircuts", name: "Pensioner Cut", price: 40 },
   { category: "Haircuts", name: "Kids Cut, Under 5", price: 40 },

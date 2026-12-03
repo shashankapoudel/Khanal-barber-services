@@ -174,6 +174,7 @@ const categories = [
       { name: "Skin Fade / Zero / Taper / Burst Fade", price: 50 },
       { name: "Scissor Cut / Long Hair", price: 50 },
       { name: "Buzz Cut", price: 30 },
+      { name: "Standard Cut", price: 45 },
       { name: "Pensioner Cut", price: 40 },
       { name: "Kids Cut, Under 5", price: 40 },
     ],
