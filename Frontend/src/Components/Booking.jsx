@@ -4,6 +4,7 @@
 // import { motion, AnimatePresence } from "framer-motion";
 // import "react-datepicker/dist/react-datepicker.css";
 // import BASE_URL from "../Config/api";
+// import useServices from "../hooks/useServices";
 
 // /* ------------------------------------------------------------------
 //    THEME: "Obsidian & Champagne"
@@ -11,135 +12,94 @@
 //    Pale Gold #E8D5A3 | Bronze #8A6D2F | Ivory #F5F0E6
 // ------------------------------------------------------------------- */
 
-// // Price list (AUD). The `id` values are sent to the backend, which maps them
-// // to the matching Square service. Keep them in sync with the server file.
+// // Price list (AUD). Keep IDs in sync with backend squareServices.js.
 
-// const SERVICES = [
-//   {
-//     id: "skin-fade",
-//     category: "Haircuts",
-//     name: "Skin Fade / Zero / Taper / Burst Fade",
-//     price: 50,
-//   },
-//   {
-//     id: "standard-cut",
-//     category: "Haircuts",
-//     name: "Standard Cut",
-//     price: 45,
-//   },
-//   {
-//     id: "scissor-cut",
-//     category: "Haircuts",
-//     name: "Scissor Cut / Long Hair",
-//     price: 50,
-//   },
-//   { id: "buzz-cut", category: "Haircuts", name: "Buzz Cut", price: 30 },
-//   {
-//     id: "pensioner-cut",
-//     category: "Haircuts",
-//     name: "Pensioner Cut",
-//     price: 40,
-//   },
-//   {
-//     id: "kids-cut",
-//     category: "Haircuts",
-//     name: "Kids Cut, Under 5",
-//     price: 40,
-//   },
+// // Website appointment times.
+// // Only times returned by Square will be selectable.
 
-//   {
-//     id: "skin-fade-beard",
-//     category: "Haircut & Beard Trim",
-//     name: "Skin Fade + Beard Trim & Line Up",
-//     price: 70,
-//     separate: 85,
-//   },
-//   {
-//     id: "haircut-beard",
-//     category: "Haircut & Beard Trim",
-//     name: "Haircut + Beard Trim & Line Up",
-//     price: 65,
-//     separate: 80,
-//   },
-//   {
-//     id: "buzz-beard",
-//     category: "Haircut & Beard Trim",
-//     name: "Buzz Cut + Beard Trim & Line Up",
-//     price: 60,
-//     separate: 65,
-//   },
-
-//   {
-//     id: "beard-razor",
-//     category: "Beard Trim & Shave",
-//     name: "Beard Trim & Line Up, by Razor",
-//     price: 35,
-//   },
-//   {
-//     id: "head-shave-razor",
-//     category: "Beard Trim & Shave",
-//     name: "Head Shave, by Razor",
-//     price: 45,
-//   },
-//   {
-//     id: "face-shave-razor",
-//     category: "Beard Trim & Shave",
-//     name: "Face Shave, by Razor",
-//     price: 45,
-//   },
-//   {
-//     id: "head-shave-foil",
-//     category: "Beard Trim & Shave",
-//     name: "Head Shave, by Foil Shaver",
-//     price: 35,
-//   },
-//   {
-//     id: "face-shave-foil",
-//     category: "Beard Trim & Shave",
-//     name: "Face Shave, by Foil Shaver",
-//     price: 25,
-//   },
-// ];
-
-// const CATEGORIES = [...new Set(SERVICES.map((s) => s.category))];
-
-// // TODO: set the shop's real appointment times
 // const SLOTS = [
-//   { label: "10:00 AM", hour: 10 },
-//   { label: "10:30 AM", hour: 10 },
-//   { label: "11:00 AM", hour: 11 },
-//   { label: "11:30 AM", hour: 11 },
-//   { label: "12:00 PM", hour: 12 },
-//   { label: "12:30 PM", hour: 12 },
-//   { label: "1:00 PM", hour: 13 },
-//   { label: "1:30 PM", hour: 13 },
-//   { label: "2:00 PM", hour: 14 },
-//   { label: "2:30 PM", hour: 14 },
-//   { label: "3:00 PM", hour: 15 },
-//   { label: "3:30 PM", hour: 15 },
-//   { label: "4:00 PM", hour: 16 },
-//   { label: "4:30 PM", hour: 16 },
+//   { label: "10:00 AM" },
+//   { label: "10:30 AM" },
+//   { label: "11:00 AM" },
+//   { label: "11:30 AM" },
+//   { label: "12:00 PM" },
+//   { label: "12:30 PM" },
+//   { label: "1:00 PM" },
+//   { label: "1:30 PM" },
+//   { label: "2:00 PM" },
+//   { label: "2:30 PM" },
+//   { label: "3:00 PM" },
+//   { label: "3:30 PM" },
+//   { label: "4:00 PM" },
+//   { label: "4:30 PM" },
 // ];
 
 // const fontStyles = `
 // @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
-// .bk-display { font-family: 'Cormorant Garamond', serif; }
-// .bk-body { font-family: 'Montserrat', sans-serif; }
+
+// .bk-display {
+//   font-family: 'Cormorant Garamond', serif;
+// }
+
+// .bk-body {
+//   font-family: 'Montserrat', sans-serif;
+// }
 
 // /* react-datepicker, dark gold theme */
-// .bk-body .react-datepicker-wrapper { width: 100%; }
-// .bk-body .react-datepicker { background:#141416; border:1px solid rgba(198,164,92,.45); font-family:'Montserrat',sans-serif; color:#F5F0E6; border-radius:0; }
-// .bk-body .react-datepicker__header { background:#0A0A0B; border-bottom:1px solid rgba(198,164,92,.3); border-radius:0; }
+
+// .bk-body .react-datepicker-wrapper {
+//   width: 100%;
+// }
+
+// .bk-body .react-datepicker {
+//   background: #141416;
+//   border: 1px solid rgba(198,164,92,.45);
+//   font-family: 'Montserrat', sans-serif;
+//   color: #F5F0E6;
+//   border-radius: 0;
+// }
+
+// .bk-body .react-datepicker__header {
+//   background: #0A0A0B;
+//   border-bottom: 1px solid rgba(198,164,92,.3);
+//   border-radius: 0;
+// }
+
 // .bk-body .react-datepicker__current-month,
 // .bk-body .react-datepicker__day-name,
-// .bk-body .react-datepicker__day { color:#F5F0E6; }
-// .bk-body .react-datepicker__current-month { font-family:'Cormorant Garamond',serif; font-size:1.1rem; letter-spacing:.1em; }
-// .bk-body .react-datepicker__day:hover { background:rgba(198,164,92,.25); border-radius:0; }
+// .bk-body .react-datepicker__day {
+//   color: #F5F0E6;
+// }
+
+// .bk-body .react-datepicker__current-month {
+//   font-family: 'Cormorant Garamond', serif;
+//   font-size: 1.1rem;
+//   letter-spacing: .1em;
+// }
+
+// .bk-body .react-datepicker__day:hover {
+//   background: rgba(198,164,92,.25);
+//   border-radius: 0;
+// }
+
 // .bk-body .react-datepicker__day--selected,
-// .bk-body .react-datepicker__day--keyboard-selected { background:#C6A45C; color:#0A0A0B; border-radius:0; }
-// .bk-body .react-datepicker__day--disabled { color:rgba(245,240,230,.25); }
-// .bk-body .react-datepicker__navigation-icon::before { border-color:#C6A45C; }
-// .bk-body .react-datepicker__triangle { display:none; }
+// .bk-body .react-datepicker__day--keyboard-selected {
+//   background: #C6A45C;
+//   color: #0A0A0B;
+//   border-radius: 0;
+// }
+
+// .bk-body .react-datepicker__day--disabled {
+//   color: rgba(245,240,230,.25);
+// }
+
+// .bk-body .react-datepicker__navigation-icon::before {
+//   border-color: #C6A45C;
+// }
+
+// .bk-body .react-datepicker__triangle {
+//   display: none;
+// }
 // `;
 
 // const labelClass =
@@ -153,7 +113,8 @@
 //     d.getDate(),
 //   ).padStart(2, "0")}`;
 
-// // Accept Australian mobile numbers with or without +61
+// // Accept Australian mobile numbers with or without +61.
+
 // const normalizeAustralianPhone = (value) => {
 //   let phone = value.replace(/[\s()-]/g, "");
 
@@ -193,8 +154,14 @@
 //   const [date, setDate] = useState(new Date());
 //   const [time, setTime] = useState("");
 
-//   const [status, setStatus] = useState("idle"); // idle | loading | success
+//   const [status, setStatus] = useState("idle");
 //   const [error, setError] = useState("");
+
+//   // NEW: Square availability states.
+
+//   const [availableTimes, setAvailableTimes] = useState([]);
+//   const [availabilityLoading, setAvailabilityLoading] = useState(false);
+//   const [availabilityError, setAvailabilityError] = useState("");
 
 //   const service = SERVICES.find((s) => s.id === serviceId);
 
@@ -202,14 +169,19 @@
 //     const preselected = SERVICES.find(
 //       (s) => s.name.toLowerCase() === (serviceName || "").toLowerCase(),
 //     );
+
 //     setServiceId(preselected ? preselected.id : "");
 //     setStatus("idle");
 //     setError("");
+//     setAvailabilityError("");
+//     setAvailableTimes([]);
+//     setTime("");
 //     setShowModal(true);
 //   };
 
 //   const closeModal = () => {
 //     setShowModal(false);
+
 //     if (status === "success") {
 //       setName("");
 //       setPhone("");
@@ -220,34 +192,116 @@
 //     }
 //   };
 
-//   // Lock page scroll while the modal is open
+//   // Lock page scroll while the modal is open.
+
 //   useEffect(() => {
 //     if (!showModal) return;
+
 //     const prev = document.body.style.overflow;
 //     document.body.style.overflow = "hidden";
+
 //     return () => {
 //       document.body.style.overflow = prev;
 //     };
 //   }, [showModal]);
 
-//   // Disable time slots that have already passed today
-//   const now = new Date();
-//   const isToday = date.toDateString() === now.toDateString();
-//   const slotDisabled = (slot) => isToday && slot.hour <= now.getHours();
+//   // ---------------------------------------------------------------
+//   // NEW: CHECK LIVE SQUARE AVAILABILITY FOR BOTH BARBERS.
+//   //
+//   // Runs whenever:
+//   // 1. The booking modal opens.
+//   // 2. The customer selects a different service.
+//   // 3. The customer selects a different date.
+//   //
+//   // The backend checks both team members in Square.
+//   // ---------------------------------------------------------------
 
-//   // Clear the chosen time if it becomes unavailable after changing the date
 //   useEffect(() => {
-//     const chosen = SLOTS.find((s) => s.label === time);
-//     if (chosen && slotDisabled(chosen)) setTime("");
-//     // eslint-disable-next-line react-hooks/exhaustive-deps
-//   }, [date]);
+//     if (!showModal || !serviceId) {
+//       setAvailableTimes([]);
+//       setTime("");
+//       setAvailabilityError("");
+//       setAvailabilityLoading(false);
+//       return;
+//     }
+
+//     const controller = new AbortController();
+
+//     const checkAvailability = async () => {
+//       setAvailabilityLoading(true);
+//       setAvailabilityError("");
+//       setAvailableTimes([]);
+//       setTime("");
+
+//       try {
+//         const response = await fetch(`${BASE_URL}/booking/availability`, {
+//           method: "POST",
+
+//           headers: {
+//             "Content-Type": "application/json",
+//           },
+
+//           body: JSON.stringify({
+//             serviceId,
+//             date: toYMD(date),
+//           }),
+
+//           signal: controller.signal,
+//         });
+
+//         const data = await response.json();
+
+//         if (!response.ok || !data.success) {
+//           throw new Error(
+//             data.message || "Could not check appointment availability.",
+//           );
+//         }
+
+//         setAvailableTimes(
+//           Array.isArray(data.availableTimes) ? data.availableTimes : [],
+//         );
+//       } catch (err) {
+//         if (err.name !== "AbortError") {
+//           console.error("Availability error:", err);
+
+//           setAvailabilityError(
+//             err.message || "Could not load available times. Please try again.",
+//           );
+//         }
+//       } finally {
+//         if (!controller.signal.aborted) {
+//           setAvailabilityLoading(false);
+//         }
+//       }
+//     };
+
+//     checkAvailability();
+
+//     return () => {
+//       controller.abort();
+//     };
+//   }, [showModal, serviceId, date]);
+
+//   // ---------------------------------------------------------------
+//   // CHECK IF THE FORM CAN BE SUBMITTED.
+//   // ---------------------------------------------------------------
 
 //   const canSubmit =
 //     name.trim() &&
 //     isValidPhone(phone) &&
 //     service &&
 //     time &&
+//     availableTimes.includes(time) &&
+//     !availabilityLoading &&
+//     !availabilityError &&
 //     status !== "loading";
+
+//   // ---------------------------------------------------------------
+//   // CREATE BOOKING.
+//   //
+//   // Backend rechecks Square availability and automatically chooses
+//   // one of the available barbers.
+//   // ---------------------------------------------------------------
 
 //   const handleBooking = async () => {
 //     try {
@@ -256,9 +310,11 @@
 
 //       const res = await fetch(`${BASE_URL}/booking/create`, {
 //         method: "POST",
+
 //         headers: {
 //           "Content-Type": "application/json",
 //         },
+
 //         body: JSON.stringify({
 //           name: name.trim(),
 //           phone: normalizeAustralianPhone(phone),
@@ -286,6 +342,10 @@
 //     }
 //   };
 
+//   // ---------------------------------------------------------------
+//   // MODAL.
+//   // ---------------------------------------------------------------
+
 //   const modal = (
 //     <motion.div
 //       initial={{ opacity: 0 }}
@@ -305,10 +365,13 @@
 //         className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto border border-[#C6A45C]/50 bg-gradient-to-b from-[#141416] to-[#0A0A0B] text-[#F5F0E6] shadow-[0_30px_80px_rgba(0,0,0,0.8)]"
 //       >
 //         {/* Corner accents */}
+
 //         <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l-2 border-t-2 border-[#C6A45C]" />
+
 //         <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r-2 border-t-2 border-[#C6A45C]" />
 
 //         {/* Close */}
+
 //         <button
 //           onClick={closeModal}
 //           aria-label="Close"
@@ -318,14 +381,17 @@
 //         </button>
 
 //         {status === "success" ? (
-//           /* ------------------------------ Success ------------------------------ */
+//           /* ------------------------------ SUCCESS ------------------------------ */
+
 //           <div className="flex flex-col items-center px-8 py-14 text-center">
 //             <span className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#C6A45C] text-2xl text-[#C6A45C]">
 //               ✓
 //             </span>
+
 //             <h2 className="bk-display text-4xl font-semibold text-[#E8D5A3]">
 //               Booking Confirmed
 //             </h2>
+
 //             <p className="mt-3 max-w-xs text-sm font-light leading-relaxed text-[#F5F0E6]/70">
 //               Thank you, {name.split(" ")[0]}. We have reserved your chair. We
 //               will use {phone} if we need to reach you.
@@ -336,16 +402,20 @@
 //                 <span className="text-[#F5F0E6]/50">Service</span>
 //                 <span className="text-right">{service?.name}</span>
 //               </div>
+
 //               <div className="flex justify-between gap-4">
 //                 <span className="text-[#F5F0E6]/50">Date</span>
 //                 <span>{date.toDateString()}</span>
 //               </div>
+
 //               <div className="flex justify-between gap-4">
 //                 <span className="text-[#F5F0E6]/50">Time</span>
 //                 <span>{time}</span>
 //               </div>
+
 //               <div className="flex justify-between gap-4 border-t border-[#C6A45C]/20 pt-3">
 //                 <span className="text-[#F5F0E6]/50">Price</span>
+
 //                 <span className="bk-display text-xl font-semibold text-[#E8D5A3]">
 //                   ${service?.price}
 //                 </span>
@@ -360,21 +430,25 @@
 //             </button>
 //           </div>
 //         ) : (
-//           /* -------------------------------- Form -------------------------------- */
+//           /* -------------------------------- FORM -------------------------------- */
+
 //           <>
 //             <div className="border-b border-[#C6A45C]/25 px-8 pb-6 pt-9 text-center">
 //               <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.5em] text-[#C6A45C]">
 //                 Reserve Your Chair
 //               </p>
+
 //               <h2 className="bk-display text-4xl font-semibold tracking-wide">
 //                 Book Appointment
 //               </h2>
 //             </div>
 
 //             <div className="flex flex-col gap-5 px-8 py-7">
-//               {/* Name */}
+//               {/* NAME */}
+
 //               <div>
 //                 <label className={labelClass}>Your Name</label>
+
 //                 <input
 //                   type="text"
 //                   placeholder="Full name"
@@ -384,9 +458,11 @@
 //                 />
 //               </div>
 
-//               {/* Phone */}
+//               {/* PHONE */}
+
 //               <div>
 //                 <label className={labelClass}>Phone Number</label>
+
 //                 <input
 //                   type="tel"
 //                   inputMode="tel"
@@ -397,9 +473,11 @@
 //                 />
 //               </div>
 
-//               {/* Service */}
+//               {/* SERVICE */}
+
 //               <div>
 //                 <label className={labelClass}>Service</label>
+
 //                 <div className="relative">
 //                   <select
 //                     value={serviceId}
@@ -409,6 +487,7 @@
 //                     <option value="" disabled>
 //                       Choose a service
 //                     </option>
+
 //                     {CATEGORIES.map((cat) => (
 //                       <optgroup key={cat} label={cat}>
 //                         {SERVICES.filter((s) => s.category === cat).map((s) => (
@@ -419,12 +498,14 @@
 //                       </optgroup>
 //                     ))}
 //                   </select>
+
 //                   <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#C6A45C]">
 //                     ▼
 //                   </span>
 //                 </div>
 
-//                 {/* Price appears automatically */}
+//                 {/* PRICE APPEARS AUTOMATICALLY */}
+
 //                 <AnimatePresence initial={false}>
 //                   {service && (
 //                     <motion.div
@@ -439,15 +520,18 @@
 //                         <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#C6A45C]">
 //                           Price
 //                         </span>
+
 //                         <div className="flex items-baseline gap-3">
 //                           {service.separate && (
 //                             <span className="bk-display text-lg text-[#F5F0E6]/35 line-through">
 //                               ${service.separate}
 //                             </span>
 //                           )}
+
 //                           <span className="bk-display text-3xl font-semibold leading-none text-[#E8D5A3]">
 //                             ${service.price}
 //                           </span>
+
 //                           {service.separate && (
 //                             <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6A45C]">
 //                               Save ${service.separate - service.price}
@@ -460,9 +544,11 @@
 //                 </AnimatePresence>
 //               </div>
 
-//               {/* Date */}
+//               {/* DATE */}
+
 //               <div>
 //                 <label className={labelClass}>Date</label>
+
 //                 <DatePicker
 //                   selected={date}
 //                   onChange={(d) => d && setDate(d)}
@@ -472,33 +558,59 @@
 //                 />
 //               </div>
 
-//               {/* Time */}
+//               {/* TIME - LIVE SQUARE AVAILABILITY */}
+
 //               <div>
 //                 <label className={labelClass}>Time</label>
-//                 <div className="grid grid-cols-3 gap-2">
-//                   {SLOTS.map((slot) => {
-//                     const disabled = slotDisabled(slot);
-//                     const selected = time === slot.label;
-//                     return (
-//                       <button
-//                         key={slot.label}
-//                         type="button"
-//                         disabled={disabled}
-//                         onClick={() => setTime(slot.label)}
-//                         className={`border py-2.5 text-xs font-medium tracking-wider transition-all duration-300 ${
-//                           selected
-//                             ? "border-[#C6A45C] bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#E8D5A3] font-semibold text-[#0A0A0B]"
-//                             : disabled
-//                               ? "cursor-not-allowed border-[#F5F0E6]/10 text-[#F5F0E6]/25 line-through"
-//                               : "border-[#F5F0E6]/20 text-[#F5F0E6]/80 hover:border-[#C6A45C] hover:text-[#E8D5A3]"
-//                         }`}
-//                       >
-//                         {slot.label}
-//                       </button>
-//                     );
-//                   })}
-//                 </div>
+
+//                 {!serviceId ? (
+//                   <p className="text-xs text-[#F5F0E6]/50">
+//                     Please select a service first.
+//                   </p>
+//                 ) : availabilityLoading ? (
+//                   <p className="border border-[#C6A45C]/30 bg-[#C6A45C]/5 px-4 py-4 text-xs text-[#E8D5A3]">
+//                     Checking available barbers...
+//                   </p>
+//                 ) : availabilityError ? (
+//                   <p className="border border-red-400/40 bg-red-500/10 px-4 py-3 text-xs text-red-300">
+//                     {availabilityError}
+//                   </p>
+//                 ) : !SLOTS.some((slot) =>
+//                     availableTimes.includes(slot.label),
+//                   ) ? (
+//                   <p className="border border-red-400/40 bg-red-500/10 px-4 py-3 text-xs text-red-300">
+//                     Sorry, no one is available on this date. Please select
+//                     another date.
+//                   </p>
+//                 ) : (
+//                   <div className="grid grid-cols-3 gap-2">
+//                     {SLOTS.map((slot) => {
+//                       const available = availableTimes.includes(slot.label);
+//                       const selected = time === slot.label;
+
+//                       return (
+//                         <button
+//                           key={slot.label}
+//                           type="button"
+//                           disabled={!available}
+//                           onClick={() => setTime(slot.label)}
+//                           className={`border py-2.5 text-xs font-medium tracking-wider transition-all duration-300 ${
+//                             selected
+//                               ? "border-[#C6A45C] bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#E8D5A3] font-semibold text-[#0A0A0B]"
+//                               : !available
+//                                 ? "cursor-not-allowed border-[#F5F0E6]/10 text-[#F5F0E6]/25 line-through"
+//                                 : "border-[#F5F0E6]/20 text-[#F5F0E6]/80 hover:border-[#C6A45C] hover:text-[#E8D5A3]"
+//                           }`}
+//                         >
+//                           {slot.label}
+//                         </button>
+//                       );
+//                     })}
+//                   </div>
+//                 )}
 //               </div>
+
+//               {/* BOOKING ERROR */}
 
 //               {error && (
 //                 <p className="border border-red-400/40 bg-red-500/10 px-4 py-3 text-xs text-red-300">
@@ -506,7 +618,8 @@
 //                 </p>
 //               )}
 
-//               {/* Actions */}
+//               {/* ACTIONS */}
+
 //               <div className="mt-2 flex gap-3">
 //                 <button
 //                   type="button"
@@ -529,6 +642,7 @@
 //                         ? `Book · $${service.price}`
 //                         : "Book Appointment"}
 //                   </span>
+
 //                   <span className="absolute inset-0 -translate-x-full bg-[#F3E3B5] transition-transform duration-500 group-hover:translate-x-0 group-disabled:hidden" />
 //                 </button>
 //               </div>
@@ -551,6 +665,7 @@
 //         }
 //       >
 //         <span className="relative z-10">{buttonLabel}</span>
+
 //         <span className="absolute inset-0 -translate-x-full bg-[#F3E3B5] transition-transform duration-500 group-hover:translate-x-0" />
 //       </button>
 
@@ -570,126 +685,16 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import "react-datepicker/dist/react-datepicker.css";
 import BASE_URL from "../Config/api";
+import useServices from "../hooks/useServices";
 
 /* ------------------------------------------------------------------
    THEME: "Obsidian & Champagne"
    Obsidian #0A0A0B | Graphite #141416 | Champagne #C6A45C
    Pale Gold #E8D5A3 | Bronze #8A6D2F | Ivory #F5F0E6
+
+   Services and prices come live from the backend (Square) via
+   useServices(). Appointment times come live from Square availability.
 ------------------------------------------------------------------- */
-
-// Price list (AUD). Keep IDs in sync with backend squareServices.js.
-
-const SERVICES = [
-  {
-    id: "skin-fade",
-    category: "Haircuts",
-    name: "Skin Fade / Zero / Taper / Burst Fade",
-    price: 50,
-  },
-  {
-    id: "standard-cut",
-    category: "Haircuts",
-    name: "Standard Cut",
-    price: 45,
-  },
-  {
-    id: "scissor-cut",
-    category: "Haircuts",
-    name: "Scissor Cut / Long Hair",
-    price: 50,
-  },
-  {
-    id: "buzz-cut",
-    category: "Haircuts",
-    name: "Buzz Cut",
-    price: 30,
-  },
-  {
-    id: "pensioner-cut",
-    category: "Haircuts",
-    name: "Pensioner Cut",
-    price: 40,
-  },
-  {
-    id: "kids-cut",
-    category: "Haircuts",
-    name: "Kids Cut, Under 5",
-    price: 40,
-  },
-  {
-    id: "skin-fade-beard",
-    category: "Haircut & Beard Trim",
-    name: "Skin Fade + Beard Trim & Line Up",
-    price: 70,
-    separate: 85,
-  },
-  {
-    id: "haircut-beard",
-    category: "Haircut & Beard Trim",
-    name: "Haircut + Beard Trim & Line Up",
-    price: 65,
-    separate: 80,
-  },
-  {
-    id: "buzz-beard",
-    category: "Haircut & Beard Trim",
-    name: "Buzz Cut + Beard Trim & Line Up",
-    price: 60,
-    separate: 65,
-  },
-  {
-    id: "beard-razor",
-    category: "Beard Trim & Shave",
-    name: "Beard Trim & Line Up, by Razor",
-    price: 35,
-  },
-  {
-    id: "head-shave-razor",
-    category: "Beard Trim & Shave",
-    name: "Head Shave, by Razor",
-    price: 45,
-  },
-  {
-    id: "face-shave-razor",
-    category: "Beard Trim & Shave",
-    name: "Face Shave, by Razor",
-    price: 45,
-  },
-  {
-    id: "head-shave-foil",
-    category: "Beard Trim & Shave",
-    name: "Head Shave, by Foil Shaver",
-    price: 35,
-  },
-  {
-    id: "face-shave-foil",
-    category: "Beard Trim & Shave",
-    name: "Face Shave, by Foil Shaver",
-    price: 25,
-  },
-];
-
-const CATEGORIES = [...new Set(SERVICES.map((s) => s.category))];
-
-// Website appointment times.
-// Only times returned by Square will be selectable.
-
-const SLOTS = [
-  { label: "10:00 AM" },
-  { label: "10:30 AM" },
-  { label: "11:00 AM" },
-  { label: "11:30 AM" },
-  { label: "12:00 PM" },
-  { label: "12:30 PM" },
-  { label: "1:00 PM" },
-  { label: "1:30 PM" },
-  { label: "2:00 PM" },
-  { label: "2:30 PM" },
-  { label: "3:00 PM" },
-  { label: "3:30 PM" },
-  { label: "4:00 PM" },
-  { label: "4:30 PM" },
-];
 
 const fontStyles = `
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
@@ -803,6 +808,14 @@ const Booking = ({
   buttonClassName,
   buttonLabel = "Book Now",
 }) => {
+  // FIX: this line was missing, so SERVICES and CATEGORIES were undefined.
+  const {
+    services: SERVICES,
+    categories: CATEGORIES,
+    loading: servicesLoading,
+    error: servicesError,
+  } = useServices();
+
   const [showModal, setShowModal] = useState(false);
 
   const [name, setName] = useState("");
@@ -814,7 +827,7 @@ const Booking = ({
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
 
-  // NEW: Square availability states.
+  // Square availability states.
 
   const [availableTimes, setAvailableTimes] = useState([]);
   const [availabilityLoading, setAvailabilityLoading] = useState(false);
@@ -863,14 +876,9 @@ const Booking = ({
   }, [showModal]);
 
   // ---------------------------------------------------------------
-  // NEW: CHECK LIVE SQUARE AVAILABILITY FOR BOTH BARBERS.
+  // CHECK LIVE SQUARE AVAILABILITY FOR ALL BARBERS.
   //
-  // Runs whenever:
-  // 1. The booking modal opens.
-  // 2. The customer selects a different service.
-  // 3. The customer selects a different date.
-  //
-  // The backend checks both team members in Square.
+  // Runs whenever the modal opens, or the service or date changes.
   // ---------------------------------------------------------------
 
   useEffect(() => {
@@ -1139,10 +1147,15 @@ const Booking = ({
                   <select
                     value={serviceId}
                     onChange={(e) => setServiceId(e.target.value)}
-                    className={`${fieldClass} appearance-none pr-10`}
+                    disabled={servicesLoading || SERVICES.length === 0}
+                    className={`${fieldClass} appearance-none pr-10 disabled:opacity-60`}
                   >
                     <option value="" disabled>
-                      Choose a service
+                      {servicesLoading
+                        ? "Loading services..."
+                        : SERVICES.length === 0
+                          ? "Services unavailable"
+                          : "Choose a service"}
                     </option>
 
                     {CATEGORIES.map((cat) => (
@@ -1160,6 +1173,12 @@ const Booking = ({
                     ▼
                   </span>
                 </div>
+
+                {servicesError && SERVICES.length === 0 && (
+                  <p className="mt-2 text-xs text-red-300">
+                    {servicesError} Please call the shop to book.
+                  </p>
+                )}
 
                 {/* PRICE APPEARS AUTOMATICALLY */}
 
@@ -1232,34 +1251,29 @@ const Booking = ({
                   <p className="border border-red-400/40 bg-red-500/10 px-4 py-3 text-xs text-red-300">
                     {availabilityError}
                   </p>
-                ) : !SLOTS.some((slot) =>
-                    availableTimes.includes(slot.label),
-                  ) ? (
+                ) : availableTimes.length === 0 ? (
                   <p className="border border-red-400/40 bg-red-500/10 px-4 py-3 text-xs text-red-300">
                     Sorry, no one is available on this date. Please select
                     another date.
                   </p>
                 ) : (
+                  // Shows exactly the times Square says are free
                   <div className="grid grid-cols-3 gap-2">
-                    {SLOTS.map((slot) => {
-                      const available = availableTimes.includes(slot.label);
-                      const selected = time === slot.label;
+                    {availableTimes.map((slotTime) => {
+                      const selected = time === slotTime;
 
                       return (
                         <button
-                          key={slot.label}
+                          key={slotTime}
                           type="button"
-                          disabled={!available}
-                          onClick={() => setTime(slot.label)}
+                          onClick={() => setTime(slotTime)}
                           className={`border py-2.5 text-xs font-medium tracking-wider transition-all duration-300 ${
                             selected
                               ? "border-[#C6A45C] bg-gradient-to-r from-[#8A6D2F] via-[#C6A45C] to-[#E8D5A3] font-semibold text-[#0A0A0B]"
-                              : !available
-                                ? "cursor-not-allowed border-[#F5F0E6]/10 text-[#F5F0E6]/25 line-through"
-                                : "border-[#F5F0E6]/20 text-[#F5F0E6]/80 hover:border-[#C6A45C] hover:text-[#E8D5A3]"
+                              : "border-[#F5F0E6]/20 text-[#F5F0E6]/80 hover:border-[#C6A45C] hover:text-[#E8D5A3]"
                           }`}
                         >
-                          {slot.label}
+                          {slotTime}
                         </button>
                       );
                     })}
@@ -1335,4 +1349,3 @@ const Booking = ({
 };
 
 export default Booking;
-
