@@ -379,7 +379,7 @@ const ServicePage = () => {
   const featured = services.filter((s) => s.featured && s.separate);
 
   return (
-    <div className="sv-body relative min-h-screen overflow-hidden bg-[#0A0A0B] px-6 pb-24 pt-36 text-[#F5F0E6] md:pt-44">
+    <div className="sv-body relative min-h-screen overflow-hidden bg-[#0F1D3A] px-6 pb-24 pt-36 text-[#F5F0E6] md:pt-44">
       <style>{fontStyles}</style>
 
       {/* Ambient glows */}
@@ -418,7 +418,7 @@ const ServicePage = () => {
             {[...Array(6)].map((_, i) => (
               <div
                 key={i}
-                className="h-16 animate-pulse border border-[#C6A45C]/15 bg-[#141416]"
+                className="h-16 animate-pulse border border-[#C6A45C]/15 bg-[#0A1428]"
               />
             ))}
           </div>

@@ -62,7 +62,7 @@ const Heading = ({ children }) => (
 
 const Footer = () => {
   return (
-    <footer className="ftr-body relative bg-[#0A0A0B] text-[#F5F0E6]">
+    <footer className="ftr-body relative bg-[#0A1428] text-[#F5F0E6]">
       <style>{fontStyles}</style>
 
       {/* Gold hairline with centre diamond */}
