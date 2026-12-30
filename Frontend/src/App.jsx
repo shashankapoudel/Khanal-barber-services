@@ -6,11 +6,13 @@ import Footer from "./Components/Footer";
 import ContactPage from "./Pages/ContactPage";
 import ServicePage from "./Pages/ServicePage";
 import About from "./Pages/AboutPage";
+import ScrollToTop from "./Components/ScrollToTop";
 
 function App() {
   return (
     <div className="relative min-h-screen">
       <BrowserRouter>
+        <ScrollToTop />
         <Header />
         <Routes>
           <Route path="/" element={<HomePage />} />
