@@ -12,8 +12,6 @@ import Booking from "./Booking";
    Midnight #0A1428 | Navy #0F1D3A | Champagne #C6A45C
    Pale Gold #E8D5A3 | Bronze #8A6D2F | Ivory #F5F0E6
 
-   Usage: render it once at the very end of your app, after <Footer />,
-   inside the router:   <Footer />  <StickyBar />
 ------------------------------------------------------------------- */
 
 // TODO: confirm the shop's number (and that it has WhatsApp)
@@ -24,7 +22,7 @@ const WHATSAPP_NUMBER = "0423 678 990"; // international format, digits only, no
 // What the Book button does:
 //   "form"     -> opens the booking form (needs the Square booking plan)
 //   "whatsapp" -> opens WhatsApp with a ready-made message to the shop
-const BOOK_MODE = "form";
+const BOOK_MODE = "whatsApp";
 
 const WHATSAPP_MESSAGE =
   "Hi, I'd like to book an appointment at The Liverpool Street Barber Shop.";
