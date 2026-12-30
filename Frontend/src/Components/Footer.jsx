@@ -5,8 +5,8 @@ import { Link } from "react-router-dom";
 import Booking from "./Booking";
 
 /* ------------------------------------------------------------------
-   THEME: "Obsidian & Champagne"
-   Obsidian #0A0A0B | Graphite #141416 | Champagne #C6A45C
+   THEME: "Navy & Champagne"
+   Midnight #0A1428 | Navy #0F1D3A | Champagne #C6A45C
    Pale Gold #E8D5A3 | Bronze #8A6D2F | Ivory #F5F0E6
 ------------------------------------------------------------------- */
 
@@ -15,25 +15,28 @@ const CONTACT = {
   addressLine2: "Hobart TAS 7000",
   mapsLink:
     "https://www.google.com/maps/search/?api=1&query=53+Liverpool+Street+Hobart+TAS+7000",
+  // TODO: confirm the number. "+0423678990" is not a valid format, so I
+  // assumed an Australian mobile: 0423 678 990 / +61 423 678 990.
   phoneDisplay: "0423 678 990",
   phoneLink: "+61423678990",
   email: "admin@theanalog26.com",
 };
 
+// TODO: replace with the shop's real social pages (these are still the old ones)
 const SOCIALS = [
   {
     name: "Facebook",
-    href: "",
+    href: "https://www.facebook.com/himalayascraftnepal/",
     icon: <SlSocialFacebook />,
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/theanalog.26/",
+    href: "https://www.instagram.com/himalayascraftnepal/",
     icon: <SlSocialInstagram />,
   },
   {
     name: "TikTok",
-    href: "",
+    href: "https://www.tiktok.com/@himalayascraftnepal/",
     icon: <PiTiktokLogoLight />,
   },
 ];
@@ -52,7 +55,7 @@ const fontStyles = `
 `;
 
 const BOOK_BTN =
-  "group relative mt-6 overflow-hidden rounded-full border border-[#C6A45C] px-7 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#E8D5A3] transition-colors duration-500 hover:text-[#0A0A0B]";
+  "group relative mt-6 overflow-hidden rounded-full border border-[#C6A45C] px-7 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#E8D5A3] transition-colors duration-500 hover:text-[#0A1428]";
 
 const Heading = ({ children }) => (
   <h2 className="ftr-body mb-5 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#C6A45C]">
@@ -92,14 +95,14 @@ const Footer = () => {
             <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#C6A45C]/70" />
           </p>
           {/* Barber-pole stripe accent */}
-          <span className="mx-auto mt-4 flex h-[2px] w-40 overflow-hidden rounded-full">
+          {/* <span className="mx-auto mt-4 flex h-[2px] w-40 overflow-hidden rounded-full">
             <span className="flex-1 bg-[#B3202E]" />
             <span className="flex-1 bg-[#F5F0E6]" />
             <span className="flex-1 bg-[#1F4E9C]" />
             <span className="flex-1 bg-[#B3202E]" />
             <span className="flex-1 bg-[#F5F0E6]" />
             <span className="flex-1 bg-[#1F4E9C]" />
-          </span>
+          </span> */}
           <p className="ftr-display mt-4 text-lg italic text-[#E8D5A3]/80">
             Classic cuts, modern style.
           </p>
@@ -172,7 +175,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.name}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C6A45C]/40 text-lg text-[#C6A45C] transition-all duration-300 hover:-translate-y-1 hover:border-[#C6A45C] hover:bg-[#C6A45C] hover:text-[#0A0A0B] hover:shadow-[0_8px_24px_rgba(198,164,92,0.35)]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C6A45C]/40 text-lg text-[#C6A45C] transition-all duration-300 hover:-translate-y-1 hover:border-[#C6A45C] hover:bg-[#C6A45C] hover:text-[#0A1428] hover:shadow-[0_8px_24px_rgba(198,164,92,0.35)]"
                 >
                   {s.icon}
                 </a>
@@ -184,10 +187,18 @@ const Footer = () => {
 
       {/* Bottom bar */}
       <div className="border-t border-[#C6A45C]/15">
-        <p className="px-6 py-5 text-center text-[11px] font-light uppercase tracking-[0.2em] text-[#F5F0E6]/50">
-          © {new Date().getFullYear()} The Liverpool Street Barber Shop. All
-          rights reserved.
-        </p>
+        <div className="flex flex-col items-center justify-center gap-2 px-6 py-5 text-[11px] font-light uppercase tracking-[0.2em] text-[#F5F0E6]/50 sm:flex-row sm:gap-5">
+          <p>
+            © {new Date().getFullYear()} The Liverpool Street Barber Shop. All
+            rights reserved.
+          </p>
+          <Link
+            to="/privacy"
+            className="text-[#E8D5A3]/80 transition-colors duration-300 hover:text-[#C6A45C]"
+          >
+            Privacy Policy
+          </Link>
+        </div>
       </div>
     </footer>
   );

@@ -7,6 +7,8 @@ import ContactPage from "./Pages/ContactPage";
 import ServicePage from "./Pages/ServicePage";
 import About from "./Pages/AboutPage";
 import ScrollToTop from "./Components/ScrollToTop";
+import PrivacyPage from "./Pages/PrivacyPage";
+import StickyBar from "./Components/StickyBar";
 
 function App() {
   return (
@@ -19,8 +21,10 @@ function App() {
           <Route path="/services" element={<ServicePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
         </Routes>
         <Footer />
+        <StickyBar />
       </BrowserRouter>
     </div>
   );
