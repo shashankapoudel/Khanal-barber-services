@@ -22,7 +22,7 @@ const WHATSAPP_NUMBER = "0423 678 990"; // international format, digits only, no
 // What the Book button does:
 //   "form"     -> opens the booking form (needs the Square booking plan)
 //   "whatsapp" -> opens WhatsApp with a ready-made message to the shop
-const BOOK_MODE = "whatsApp";
+const BOOK_MODE = "whatsapp";
 
 const WHATSAPP_MESSAGE =
   "Hi, I'd like to book an appointment at The Liverpool Street Barber Shop.";
