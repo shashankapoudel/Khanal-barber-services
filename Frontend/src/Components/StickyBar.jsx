@@ -17,11 +17,11 @@ import Booking from "./Booking";
 // TODO: confirm the shop's number (and that it has WhatsApp)
 const PHONE_DISPLAY = "0423 678 990";
 const PHONE_LINK = "+61423678990";
-const WHATSAPP_NUMBER = "977 984-0408993"; // international format, digits only, no + or leading 0
+const WHATSAPP_NUMBER = "984-0408993"; // international format, digits only, no + or leading 0
 
 // What the Book button does:
 //   "form"     -> opens the booking form (needs the Square booking plan)
-//   "whatsapp" -> opens WhatsApp with a ready-made message to the shop
+//   "whatsapp" -> opens WhatsApp with a ready-made message to the shoplate
 const BOOK_MODE = "whatsapp";
 
 const WHATSAPP_MESSAGE =
