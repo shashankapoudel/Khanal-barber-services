@@ -26,17 +26,17 @@ const CONTACT = {
 const SOCIALS = [
   {
     name: "Facebook",
-    href: "https://www.facebook.com/himalayascraftnepal/",
+    href: "",
     icon: <SlSocialFacebook />,
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/himalayascraftnepal/",
+    href: "https://www.instagram.com/theanalog.26/",
     icon: <SlSocialInstagram />,
   },
   {
     name: "TikTok",
-    href: "https://www.tiktok.com/@himalayascraftnepal/",
+    href: "https://www.tiktok.com/@the.analog.2026?_r=1&_t=ZS-9CiKl424prb",
     icon: <PiTiktokLogoLight />,
   },
 ];
